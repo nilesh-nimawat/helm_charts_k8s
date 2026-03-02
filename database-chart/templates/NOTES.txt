@@ -1,0 +1,10 @@
+PostgreSQL has been deployed.
+
+Service Name:
+{{ .Release.Name }}-postgres
+
+Connect using:
+
+kubectl run pg-client --rm -it --image=postgres -- bash
+
+psql -h {{ .Release.Name }}-postgres -U $(kubectl get secret --namespace default {{ .Release.Name }}-postgres-secret -o jsonpath="{.data.POSTGRES_USER}" | base64 --decode)

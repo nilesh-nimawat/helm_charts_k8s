@@ -1,0 +1,12 @@
+{{- range .Values.rbac.users }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .name }}-role
+  namespace: {{ .namespace }}
+rules:
+  - apiGroups: ["{{ .apiGroup }}"]
+    resources: {{ toYaml .resources | nindent 4 }}
+    verbs: ["get", "list", "create"]
+---
+{{- end }}
